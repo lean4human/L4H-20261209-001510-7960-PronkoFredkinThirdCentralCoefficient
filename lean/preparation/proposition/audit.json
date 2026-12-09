@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both even and odd chain lengths use the same spin space.",
+      "clause": "spin-space",
+      "conclusion": "Operators are endomorphisms on all 2^N coordinates.",
+      "definitions": "SpinWord is Fin N → Bool. Its finite function space over ℂ has the spin words as the coordinate basis.",
+      "dependencies": "Mathlib complex numbers and Module.End realize the full tensor space via its basis.",
+      "hypotheses": "The chain length is a natural number and is subject to N ≥ 7 in the final proposition.",
+      "nonvacuity": "All spin words occur, including the one-up sector used to detect the nonzero remainder.",
+      "quantifiers": "A spin word assigns one of two values to each of N sites.",
+      "scope_and_credit": "Pronko fixes the one-site spin basis in §2.1 of arXiv:2507.18291v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both signs are meaningful because weight differences are taken in ℤ.",
+      "clause": "raising-lowering",
+      "conclusion": "The exponent sum in (3.1) equals output up-count minus input up-count, producing the indicated zero-one entry.",
+      "definitions": "At each site one local factor, identity or the required Pauli flip, contributes to the matrix entry.",
+      "dependencies": "Matrix.toLin′ transports the matrix to an endomorphism. The two charges generate fredkinLie.",
+      "hypotheses": "The row is the output word and the column is the input word.",
+      "nonvacuity": "For N ≥ 7, words of weights 0 and 1 give nonzero entries for both directions.",
+      "quantifiers": "For each pair of input and output spin words and each of the two charges.",
+      "scope_and_credit": "Uses Pronko’s Theorem 2, printed (3.1) on pp. 6–7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd N yields half-integer eigenvalues, represented exactly over ℂ.",
+      "clause": "total-spin",
+      "conclusion": "The diagonal entry of totalSpinZ is k − N/2.",
+      "definitions": "With k up sites, the sum of the one-site eigenvalues is 2k − N.",
+      "dependencies": "Matrix.diagonal and the complex scalar 1/2 implement the paper’s normalization.",
+      "hypotheses": "The local σᶻ eigenvalues are +1 and −1.",
+      "nonvacuity": "The one-up weight is nonzero for N ≥ 7.",
+      "quantifiers": "For every N in the stated range and every basis word x in the full N-site spin space.",
+      "scope_and_credit": "Source normalization is the total-spin display in §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The terminal doubled entry is in the penultimate row for odd N and in the last row for even N. The rank is at least four in scope.",
+      "clause": "ordered-chevalley",
+      "conclusion": "The raised and lowered Cartan actions use exactly the terminal-bond orientation in the manuscript.",
+      "definitions": "The final bond uses the rank index n. Lean uses zero-based indices, with rows defined by [hᵢ,eⱼ].",
+      "dependencies": "§4.2 and the spin grading of the iterated brackets in (4.2). The precise finite-term search serves as the paper’s computational method.",
+      "hypotheses": "The family generates the Lie algebra of Σ⁺ and Σ⁻, obeys the Chevalley–Serre relations and has nonzero raising and lowering operators of spin degrees +1 and −1.",
+      "nonvacuity": "The target explicitly requires an ordered generating family at every length.",
+      "quantifiers": "For every pair i,j in Fin n of an ordered family, with n = (N+1)/2 as natural division.",
+      "scope_and_credit": "The displayed row convention and the full in-range rows of Table 2 identify the order. The doubled-entry subscripts written with capital N are read with n, the rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N ≥ 7 gives a one-up sector with at least two distinct words and a nonzero spin eigenvalue.",
+      "clause": "central-decomposition",
+      "conclusion": "The Jacobi identity extends commutation with both generators to the Lie algebra they generate.",
+      "definitions": "p is the total spin minus the sum of the scalar multiples of the hᵢ.",
+      "dependencies": "The complex linear commutator and finite Cartan sum, with the parity-specific ordered family.",
+      "hypotheses": "The two commutators vanish on the full spin space.",
+      "nonvacuity": "The proposition asserts existence explicitly and includes p ≠ 0.",
+      "quantifiers": "For each eligible ordered family there exists a family of complex coefficients indexed by Fin n.",
+      "scope_and_credit": "Pronko’s Conjecture 4 and printed equation (4.3), §4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=7 is included. Table 2 gives 15/2, 9, 21/2 and 12 for N=7,8,9,10 respectively.",
+      "clause": "third-coefficient",
+      "conclusion": "The third coefficient equals 3N/2 − 3.",
+      "definitions": "third is index 2 in Fin n. Arithmetic in the coefficient expression is over ℂ.",
+      "dependencies": "Commuting the decomposition with each eⱼ yields ∑ᵢ αᵢ Aᵢⱼ = 1, fixed by the same Cartan order for each eligible family.",
+      "hypotheses": "Spin degrees, Cartan order and decomposition centrality are exactly those of the preceding clauses.",
+      "nonvacuity": "The outer existence of a family and inner existence of a decomposition prevent a vacuous implication.",
+      "quantifiers": "Every natural length N ≥ 7, each ordered normalized generating family, and every central decomposition for that family.",
+      "scope_and_credit": "Andrei G. Pronko, arXiv:2507.18291v2, §4.3, printed p. 11. HTML paragraph S4.SS3.p5 contains the explicit conjecture and the table records its tested cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c1bcc9479a4f11a6bc5a9bc4ded4d468b9bc8fcee3af7d06afd6fce5624aa3d",
+  "repository": "lean4human/L4H-20261209-001510-7960-PronkoFredkinThirdCentralCoefficient",
+  "reviewer_operation": "site-review-JhdqRoAFiGEDfN0Fsc2LYy9DxfU6CRPqWqXTSW4zbGU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the eligible lengths, full spin space, source operators, Cartan order and grading, existence and centrality of the decomposition, and the third coefficient. In the v2 PDF, the last sentence of the coefficient paragraph states the conjecture. The same text and its table are available in the fixed arXiv HTML.",
+  "source_digest": "1e9457662c10069e21267c318f70ff30b93a2f24e7ced8366f28b8c946f66602",
+  "target_id": "proposition"
+}
