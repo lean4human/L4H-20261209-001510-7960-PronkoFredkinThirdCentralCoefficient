@@ -24,6 +24,30 @@
           "value": "该系数确定了总自旋算子的 Cartan 分量中的一项，并刻画奇、偶链长共享的中心化分解规律。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=7 the rank is 4 and index 2 is in range. N=8 uses the other terminal-bond orientation. All four relevant entries of Table 2 retain their exact fractional values.",
+        "correspondence": {
+          "conclusion": "An ordered generating family exists at every eligible N. For any such family a central decomposition exists, and its third coefficient has the stated value.",
+          "correspondence": "The last bond follows the displayed [hᵢ,eⱼ] row convention, reading the exceptional index as the rank n. The orientation gives precisely the applicable Table 2 rows.",
+          "definitions": "The full spin-word coordinates implement the tensor-spin model, the charge matrices implement (3.1), and the total spin diagonal implements §2.1.",
+          "hypotheses": "N ≥ 7, the ordered Chevalley–Serre relations and spin grading in §4.2, and a nonzero full-space remainder commuting with Σ⁺ and Σ⁻.",
+          "reviewer": "site-review-JhdqRoAFiGEDfN0Fsc2LYy9DxfU6CRPqWqXTSW4zbGU",
+          "scope": "The third explicit coefficient conjecture is the conclusion. The existence claims express that its data are available for each N in scope. The target specifies the normalized graded generators by their relations.",
+          "source_statement": "Andrei G. Pronko, arXiv:2507.18291v2, §4.3 p. 11, last sentence of the coefficient paragraph, https://arxiv.org/html/2507.18291v2#S4.SS3.p5. It asserts α₃ = 3N/2 − 3 for N ≥ 7."
+        },
+        "dependencies": "Pronko §2.1, equation (3.1), the normalized ordered Chevalley relations and homogeneous construction of §4.2, and §4.3 with (4.3) and Table 2. The frozen Lean file imports Mathlib and defines its own operators.",
+        "domains": "Natural N with N ≥ 7, both parities, complex endomorphisms of the entire spin space, and coefficients in ℂ indexed by Fin ⌈N/2⌉.",
+        "evidence": {
+          "audit_sha256": "7904263cd7e112b473492ec8abc6d7375abbcdb9594598f2b50c24daf5bd1abb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c1bcc9479a4f11a6bc5a9bc4ded4d468b9bc8fcee3af7d06afd6fce5624aa3d"
+        },
+        "nonvacuity": "The target has explicit existence clauses for the generating triples and decomposition. For the latter, the full-space remainder is required to be nonzero.",
+        "preparer": "site-publication-2d28d609e3e247490b9aad9943f21a5d5dc3ca32",
+        "reviewer": "site-review-JhdqRoAFiGEDfN0Fsc2LYy9DxfU6CRPqWqXTSW4zbGU",
+        "source_sha256": "1e9457662c10069e21267c318f70ff30b93a2f24e7ced8366f28b8c946f66602",
+        "target_digest": "2da37bbf2a09b69c87dfcf570e5fa00f6eab3b5d0082d7a5bfd3d3ca7e41f1be"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "2d28d609e3e247490b9aad9943f21a5d5dc3ca32",
         "sha256": "1e9457662c10069e21267c318f70ff30b93a2f24e7ced8366f28b8c946f66602"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2da37bbf2a09b69c87dfcf570e5fa00f6eab3b5d0082d7a5bfd3d3ca7e41f1be"
     }
   }
